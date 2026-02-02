@@ -1,0 +1,40 @@
+<body>
+
+    <input type="text" placeholder="Add your todo here">
+    <button onclick="addtodo()"> Add to do </button>
+    
+</body>
+
+<script>
+
+    
+
+    counter = 1;
+
+
+
+    function deletetodo(index)
+    {
+        let element = document.getElementById(index);
+         element.parentNode.removeChild(element);
+        
+    }
+
+
+     function addtodo()
+     {
+        let getele= document.querySelector("input");
+     let value = getele.value;
+
+     let newdiv= document.createElement("div");
+     newdiv.setAttribute("id",counter)
+     newdiv.innerHTML="<div>"+ value  +"</div><button onclick= 'deletetodo("+ counter +")'> Delete to do </button>";
+
+     document.body.appendChild(newdiv);
+
+     counter = counter+1;;
+
+     }
+
+
+</script>
